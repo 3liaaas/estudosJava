@@ -9,18 +9,35 @@ public class Program {
         Locale.setDefault(Locale.US);
         Scanner sc = new Scanner(System.in);
 
-        Product product= new Product();
+
         System.out.println("Enter product data: ");
         System.out.print("Name: ");
-        product.name = sc.nextLine();
+        String name = sc.nextLine();
 
         System.out.println("Price: ");
-        product.price = sc.nextDouble();
+        double price = sc.nextDouble();
 
-        System.out.println("Quantity: ");
-        product.quantity = sc.nextInt();
+        System.out.println("Quantity in stock: ");
+        int quantity = sc.nextInt();
 
-        System.out.println("Product data: " + product.name );
+        Product product = new Product(name, price, quantity);
 
+        System.out.println();
+        System.out.println("Enter the number of products to be added i stock: ");
+        quantity = sc.nextInt();
+        product.addProducts(quantity);
+
+        System.out.println();
+        System.out.println("Updated data: " + product);
+
+        System.out.println();
+        System.out.println("Enter the number of products to be removed from stock: ");
+        quantity = sc.nextInt();
+        product.removeProducts(quantity);
+
+        System.out.println();
+        System.out.println("Updated data: " + product);
+
+        sc.close();
     }
 }

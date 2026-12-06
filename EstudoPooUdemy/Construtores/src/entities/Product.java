@@ -5,16 +5,32 @@ public class Product {
     public double price;
     public int quantity;
 
-    public static double TotalValueStock(){
-        double total = 0.0;
-        return total;
+    //usar os mesmos nomes dos atributos
+    public Product(String name, double price, int quantity){
+        this.name = name;// referenciando o atributo do objeto
+        this.price = price;
+        this.quantity = quantity;
     }
 
-    public static void AddProducts () {
-
+    public  double totalValueStock(){
+        return price * quantity;
     }
 
-    public static void RemoveProducts(){
+    public  void addProducts (int quantity) {
+        this.quantity += quantity;
+    }
 
+    public  void removeProducts(int quantity){
+        this.quantity -= quantity;
+    }
+
+    public String toString() {
+        return name
+            + ", $"
+            + String.format("%.2f", price)
+            + ", "
+            + quantity
+            + " units, Total: $"
+            + String.format("%.2f", totalValueStock());
     }
 }
