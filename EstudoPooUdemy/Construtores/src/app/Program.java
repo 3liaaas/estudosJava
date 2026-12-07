@@ -16,15 +16,16 @@ public class Program {
 
         System.out.println("Price: ");
         double price = sc.nextDouble();
+        Product product = new Product(name, price);
 
-        System.out.println("Quantity in stock: ");
-        int quantity = sc.nextInt();
-
-        Product product = new Product(name, price, quantity);
+        product.setName("Computer");
+        System.out.println(product.getName());
+        product.setPrice(1200.00);
+        System.out.println(product.getPrice());
 
         System.out.println();
         System.out.println("Enter the number of products to be added i stock: ");
-        quantity = sc.nextInt();
+        int quantity = sc.nextInt();
         product.addProducts(quantity);
 
         System.out.println();

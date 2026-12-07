@@ -1,15 +1,46 @@
 package entities;
 
 public class Product {
-    public String name;
-    public double price;
-    public int quantity;
+    private String name;
+    private double price;
+    private int quantity;
+
+    public Product() {
+
+    }
 
     //usar os mesmos nomes dos atributos
     public Product(String name, double price, int quantity){
         this.name = name;// referenciando o atributo do objeto
         this.price = price;
         this.quantity = quantity;
+    }
+
+    public Product(String name, double price){
+        this.name = name;// referenciando o atributo do objeto
+
+    }
+
+    // métodos de get e set
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public int getQuantity() {
+        return quantity;
     }
 
     public  double totalValueStock(){
