@@ -43,6 +43,8 @@ public class Product {
         return quantity;
     }
 
+
+
     public  double totalValueStock(){
         return price * quantity;
     }
